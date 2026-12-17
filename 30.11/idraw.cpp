@@ -15,16 +15,16 @@ T* extend(const T* a, std::size_t sz, std::size_t d)
   return r;
 }
 
-void kas::clear(IDraw** shps, std::size_t size)
+void nosov::clear(IDraw** shps, std::size_t size)
 {
   for (std::size_t i = 0; i < size; ++i) {
     delete shps[i];
   }
 }
 
-static void points(const kas::IDraw& shp, kas::p_t** pts, std::size_t& sz, std::size_t& cap)
+static void points(const nosov::IDraw& shp, nosov::p_t** pts, std::size_t& sz, std::size_t& cap)
 {
-  using kas::p_t;
+  using nosov::p_t;
   const p_t start = shp.begin();
   p_t curr = start;
   do {
@@ -40,7 +40,7 @@ static void points(const kas::IDraw& shp, kas::p_t** pts, std::size_t& sz, std::
   } while (curr != start);
 }
 
-void kas::points(const IDraw* const* shps, std::size_t sz_shps, p_t** pts, std::size_t& sz)
+void nosov::points(const IDraw* const* shps, std::size_t sz_shps, p_t** pts, std::size_t& sz)
 {
   std::size_t cap = 0;
   sz = 0;

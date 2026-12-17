@@ -8,7 +8,7 @@ namespace nosov
   class Square: public Rectangle
   {
   public:
-    Square(kas::p_t bottomLeft, int side);
+    Square(p_t bottomLeft, int side);
   };
 }
 

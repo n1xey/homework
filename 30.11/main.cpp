@@ -4,9 +4,9 @@
 
 int main()
 {
-  using kas::IDraw;
-  using kas::p_t;
-  using kas::frame_t;
+  using nosov::IDraw;
+  using nosov::p_t;
+  using nosov::frame_t;
   constexpr std::size_t SIZE = 2;
   IDraw* shps[SIZE] = {};
   p_t* dots = nullptr;

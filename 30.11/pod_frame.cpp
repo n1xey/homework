@@ -4,7 +4,7 @@
 #include <ostream>
 #include <stdexcept>
 
-kas::frame_t kas::frame(const p_t* pts, std::size_t sz)
+nosov::frame_t nosov::frame(const p_t* pts, std::size_t sz)
 {
   if (sz == 0) {
     throw std::invalid_argument("Empty frame");
@@ -20,17 +20,17 @@ kas::frame_t kas::frame(const p_t* pts, std::size_t sz)
   return {{minx, miny}, {maxx, maxy}};
 }
 
-std::size_t kas::cols(frame_t fr)
+std::size_t nosov::cols(frame_t fr)
 {
   return static_cast<long long>(fr.bb.x) - fr.aa.x + 1;
 }
 
-std::size_t kas::rows(frame_t fr)
+std::size_t nosov::rows(frame_t fr)
 {
   return static_cast<long long>(fr.bb.y) - fr.aa.y + 1;
 }
 
-char* kas::canvas(frame_t fr)
+char* nosov::canvas(frame_t fr)
 {
   if (cols(fr) > std::numeric_limits<std::size_t>::max() / rows(fr)) {
     throw std::overflow_error("Canvas too large");
@@ -38,7 +38,7 @@ char* kas::canvas(frame_t fr)
   return new char[cols(fr) * rows(fr)];
 }
 
-void kas::out(std::ostream& os, frame_t fr, const char* chs)
+void nosov::out(std::ostream& os, frame_t fr, const char* chs)
 {
   const std::size_t c = cols(fr);
   for (std::size_t i = 0; i < rows(fr); ++i) {
@@ -49,7 +49,7 @@ void kas::out(std::ostream& os, frame_t fr, const char* chs)
   }
 }
 
-void kas::draw(frame_t fr, char* cnv, const p_t* pts, std::size_t size)
+void nosov::draw(frame_t fr, char* cnv, const p_t* pts, std::size_t size)
 {
   const std::size_t c = cols(fr);
   std::fill_n(cnv, rows(fr) * c, '.');

@@ -2,7 +2,7 @@
 #define IDRAW_PT_HPP
 #include "idraw.hpp"
 
-namespace kas {
+namespace nosov {
   struct Pt: IDraw {
     explicit Pt(p_t t);
     p_t begin() const override;

@@ -4,7 +4,7 @@
 #include <iosfwd>
 #include "pod_point.hpp"
 
-namespace kas {
+namespace nosov {
   struct frame_t { p_t aa, bb; };
   std::size_t cols(frame_t);
   std::size_t rows(frame_t);

@@ -3,7 +3,7 @@
 #include <cstddef>
 #include "pod_point.hpp"
 
-namespace kas {
+namespace nosov {
   struct IDraw {
     virtual p_t begin() const = 0;
     virtual p_t next(p_t curr) const = 0;

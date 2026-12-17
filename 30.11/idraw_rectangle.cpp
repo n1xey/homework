@@ -2,7 +2,7 @@
 #include <climits>
 #include <stdexcept>
 
-nosov::Rectangle::Rectangle(kas::p_t bottomLeft, int width, int height):
+nosov::Rectangle::Rectangle(p_t bottomLeft, int width, int height):
   bottomLeft_(bottomLeft),
   topRight_(bottomLeft)
 {
@@ -18,12 +18,12 @@ nosov::Rectangle::Rectangle(kas::p_t bottomLeft, int width, int height):
   topRight_.y += height - 1;
 }
 
-kas::p_t nosov::Rectangle::begin() const
+nosov::p_t nosov::Rectangle::begin() const
 {
   return bottomLeft_;
 }
 
-kas::p_t nosov::Rectangle::next(kas::p_t curr) const
+nosov::p_t nosov::Rectangle::next(p_t curr) const
 {
   if (curr.y == bottomLeft_.y && curr.x < topRight_.x)
   {

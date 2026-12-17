@@ -5,16 +5,16 @@
 
 namespace nosov
 {
-  class Rectangle: public kas::IDraw
+  class Rectangle: public IDraw
   {
   public:
-    Rectangle(kas::p_t bottomLeft, int width, int height);
-    kas::p_t begin() const override;
-    kas::p_t next(kas::p_t curr) const override;
+    Rectangle(p_t bottomLeft, int width, int height);
+    p_t begin() const override;
+    p_t next(p_t curr) const override;
 
   private:
-    kas::p_t bottomLeft_;
-    kas::p_t topRight_;
+    p_t bottomLeft_;
+    p_t topRight_;
   };
 }
 
