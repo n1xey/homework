@@ -1,12 +1,16 @@
-CXXFLAGS = -std=c++14 -Wall -Wextra -Werror -pedantic
-CPPFLAGS = -MMD -MP
-OBJECTS = palka.o idraw.o pt.o segment.o rectangle.o square.o canvas.o
+CXXFLAGS += -Wall -Wextra -std=c++14
+CPPFLAGS += -MMD -MP
+SRCS := $(wildcard *.cpp)
+OBJS := $(SRCS:.cpp=.o)
 
-palka: $(OBJECTS)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+.PHONY: run clean
+run: paint
+	@./paint
 
-.PHONY: clean
+paint: $(OBJS)
+	$(CXX) $^ -o $@
+
 clean:
-	rm -f palka $(OBJECTS) $(OBJECTS:.o=.d)
+	$(RM) paint $(OBJS) $(OBJS:.o=.d)
 
--include $(OBJECTS:.o=.d)
+-include $(OBJS:.o=.d)

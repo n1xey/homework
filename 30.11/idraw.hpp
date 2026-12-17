@@ -1,26 +1,16 @@
 #ifndef IDRAW_HPP
 #define IDRAW_HPP
-
 #include <cstddef>
+#include "pod_point.hpp"
 
-namespace nosov
-{
-  struct p_t
-  {
-    int x, y;
-  };
-
-  bool operator==(p_t lhs, p_t rhs);
-  bool operator!=(p_t lhs, p_t rhs);
-
-  struct IDraw
-  {
+namespace kas {
+  struct IDraw {
     virtual p_t begin() const = 0;
     virtual p_t next(p_t curr) const = 0;
     virtual ~IDraw() = default;
   };
-
-  void points(const IDraw& shp, p_t** pts, std::size_t& sz);
+  void clear(IDraw** shps, std::size_t size);
+  void points(const IDraw* const* shps, std::size_t sz_shps, p_t** pts, std::size_t& sz);
 }
 
 #endif

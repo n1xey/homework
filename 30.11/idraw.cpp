@@ -1,51 +1,51 @@
 #include "idraw.hpp"
-#include <cassert>
 
-bool nosov::operator==(p_t lhs, p_t rhs)
+template< class T >
+T* extend(const T* a, std::size_t sz, std::size_t d)
 {
-  return lhs.x == rhs.x && lhs.y == rhs.y;
-}
-
-bool nosov::operator!=(p_t lhs, p_t rhs)
-{
-  return !(lhs == rhs);
-}
-
-void nosov::points(const IDraw& shp, p_t** pts, std::size_t& sz)
-{
-  assert(pts != nullptr);
-  const p_t first = shp.begin();
-  p_t curr = first;
-  std::size_t capacity = 1;
-  std::size_t count = 0;
-  p_t* res = new p_t[capacity];
-
-  try
-  {
-    do
-    {
-      if (count == capacity)
-      {
-        p_t* tmp = new p_t[capacity * 2];
-        for (std::size_t i = 0; i < count; ++i)
-        {
-          tmp[i] = res[i];
-        }
-        delete[] res;
-        res = tmp;
-        capacity *= 2;
-      }
-      res[count++] = curr;
-      curr = shp.next(curr);
+  T* r = new T[sz + d];
+  try {
+    for (std::size_t i = 0; i < sz; ++i) {
+      r[i] = a[i];
     }
-    while (curr != first);
-  }
-  catch (...)
-  {
-    delete[] res;
+  } catch (...) {
+    delete[] r;
     throw;
   }
+  return r;
+}
 
-  *pts = res;
-  sz = count;
+void kas::clear(IDraw** shps, std::size_t size)
+{
+  for (std::size_t i = 0; i < size; ++i) {
+    delete shps[i];
+  }
+}
+
+static void points(const kas::IDraw& shp, kas::p_t** pts, std::size_t& sz, std::size_t& cap)
+{
+  using kas::p_t;
+  const p_t start = shp.begin();
+  p_t curr = start;
+  do {
+    if (sz == cap) {
+      const std::size_t delta = cap ? cap : 1;
+      p_t* tmp = extend(*pts, sz, delta);
+      delete[] *pts;
+      *pts = tmp;
+      cap += delta;
+    }
+    (*pts)[sz++] = curr;
+    curr = shp.next(curr);
+  } while (curr != start);
+}
+
+void kas::points(const IDraw* const* shps, std::size_t sz_shps, p_t** pts, std::size_t& sz)
+{
+  std::size_t cap = 0;
+  sz = 0;
+  *pts = nullptr;
+  for (std::size_t i = 0; i < sz_shps; ++i) {
+    ::points(*shps[i], pts, sz, cap);
+  }
 }
