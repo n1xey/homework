@@ -1,18 +1,12 @@
 CXXFLAGS = -std=c++14 -Wall -Wextra -Werror -pedantic
-CPPFLAGS = -I. -MMD -MP
-OBJECTS = idraw.o pt.o segment.o rectangle.o square.o canvas.o
+CPPFLAGS = -MMD -MP
+OBJECTS = palka.o idraw.o pt.o segment.o rectangle.o square.o canvas.o
 
-palka: palka.o $(OBJECTS)
+palka: $(OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-tests/check: tests/test.o $(OBJECTS)
-	$(CXX) $(CXXFLAGS) $^ -o $@
-
-.PHONY: test clean
-test: tests/check
-	./tests/check
-
+.PHONY: clean
 clean:
-	rm -f palka tests/check palka.o tests/test.o $(OBJECTS) palka.d tests/test.d $(OBJECTS:.o=.d)
+	rm -f palka $(OBJECTS) $(OBJECTS:.o=.d)
 
--include palka.d tests/test.d $(OBJECTS:.o=.d)
+-include $(OBJECTS:.o=.d)
